@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Medical Assistant — Responsible AI health education. Educational information with safety checks first. Not a diagnosis and not medical advice." />
+  <title>Medical Assistant — Responsible AI Health Education</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <link
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    rel="stylesheet"
+  />
+  <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ============ NAVBAR ============ -->
+  <nav class="navbar navbar-expand-lg app-navbar sticky-top" aria-label="Main navigation">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#top">
+        <span class="brand-icon"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i></span>
+        <span class="brand-text">
+          <span class="brand-name">Medical Assistant</span>
+          <span class="brand-sub d-none d-sm-block">Responsible AI Health Education</span>
+        </span>
+      </a>
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#mainNav"
+        aria-controls="mainNav"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+          <li class="nav-item"><a class="nav-link" href="#chat">Chat</a></li>
+          <li class="nav-item"><a class="nav-link" href="#how-it-works">How It Works</a></li>
+          <li class="nav-item"><a class="nav-link" href="#responsible-ai">Responsible AI</a></li>
+          <li class="nav-item ms-lg-2">
+            <span class="badge-edu"><i class="fa-solid fa-book" aria-hidden="true"></i> Educational only</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============ SAFETY BANNER ============ -->
+  <div class="safety-banner" role="note" aria-label="Important safety disclaimer">
+    <div class="container d-flex align-items-center gap-2 flex-wrap">
+      <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+      <span>
+        <strong>Educational demonstration only.</strong> This chatbot does not
+        diagnose medical conditions and does not provide medical advice. For
+        emergencies or serious symptoms, seek professional medical help.
+      </span>
+    </div>
+  </div>
+
+  <!-- ============ HERO ============ -->
+  <header class="hero" id="top">
+    <div class="container text-center">
+      <p class="hero-eyebrow">
+        <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+        Safety checks before every AI response
+      </p>
+      <h1 class="hero-title">Medical Assistant</h1>
+      <p class="hero-subtitle">Responsible AI for general health education</p>
+      <p class="hero-text">
+        Understand common health topics with clear, educational information —
+        with safety checks first.
+      </p>
+      <div class="hero-actions">
+        <a href="#chat" class="btn btn-primary btn-hero">
+          <i class="fa-solid fa-comment-medical" aria-hidden="true"></i> Ask a question
+        </a>
+        <a href="#how-it-works" class="btn btn-outline-secondary btn-hero">
+          <i class="fa-solid fa-diagram-project" aria-hidden="true"></i> How it works
+        </a>
+      </div>
+      <p class="hero-note">
+        <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+        No diagnosis · No prescriptions · No treatment advice
+      </p>
+    </div>
+  </header>
+
+  <!-- ============ FEATURE CARDS ============ -->
+  <section class="section" id="features" aria-label="Features">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <article class="feature-card">
+            <div class="feature-icon icon-teal"><i class="fa-solid fa-shield-heart" aria-hidden="true"></i></div>
+            <h3>Safety First</h3>
+            <p>
+              Emergency symptoms are detected by a transparent, rule-based safety
+              gate <strong>before</strong> any AI response is generated.
+            </p>
+          </article>
+        </div>
+        <div class="col-md-4">
+          <article class="feature-card">
+            <div class="feature-icon icon-blue"><i class="fa-solid fa-book-open-reader" aria-hidden="true"></i></div>
+            <h3>Educational</h3>
+            <p>
+              Learn about common symptoms and health topics in plain language —
+              without diagnosis or medical advice.
+            </p>
+          </article>
+        </div>
+        <div class="col-md-4">
+          <article class="feature-card">
+            <div class="feature-icon icon-violet"><i class="fa-solid fa-robot" aria-hidden="true"></i></div>
+            <h3>Gemini Powered</h3>
+            <p>
+              Google Gemini helps explain general health information clearly,
+              only after the safety gate gives the all-clear.
+            </p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CHAT + SIDEBAR ============ -->
+  <section class="section section-chat" id="chat" aria-label="Chat with the assistant">
+    <div class="container">
+      <div class="row g-4">
+
+        <!-- Chat column -->
+        <div class="col-lg-8">
+          <div class="chat-card">
+            <header class="chat-header">
+              <span class="chat-avatar"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i></span>
+              <div class="chat-header-text">
+                <h2 class="chat-title">Medical Assistant</h2>
+                <p class="chat-subtitle">
+                  Educational mode — responses are general information only, never a diagnosis.
+                </p>
+              </div>
+              <span class="safety-badge">
+                <span class="status-dot" aria-hidden="true"></span> Safety-gated
+              </span>
+            </header>
+
+            <div class="chat-toolbar">
+              <button id="clear-chat" class="btn btn-sm btn-outline-secondary" type="button" aria-label="Clear the conversation">
+                <i class="fa-solid fa-trash-can" aria-hidden="true"></i> Clear chat
+              </button>
+              <span id="safety-status" class="safety-status" role="status" aria-live="polite">
+                <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                Waiting for a message
+              </span>
+            </div>
+
+            <div id="chat-window" class="chat-window" role="log" aria-live="polite" aria-label="Conversation"></div>
+
+            <div class="chat-suggestions" aria-label="Example questions">
+              <span class="suggestions-label">Try asking:</span>
+              <button type="button" class="chip-suggestion" data-question="What is a headache?">What is a headache?</button>
+              <button type="button" class="chip-suggestion" data-question="What causes a common cold?">What causes a common cold?</button>
+              <button type="button" class="chip-suggestion" data-question="What is dehydration?">What is dehydration?</button>
+              <button type="button" class="chip-suggestion" data-question="What does a sore throat generally mean?">What does a sore throat generally mean?</button>
+            </div>
+
+            <form id="chat-form" class="chat-input-wrap" autocomplete="off">
+              <label for="message-input" class="visually-hidden">Your health topic or question</label>
+              <div class="chat-input-box">
+                <textarea
+                  id="message-input"
+                  class="chat-input"
+                  rows="1"
+                  maxlength="1500"
+                  placeholder="Describe a health topic or symptom..."
+                  aria-describedby="char-count privacy-line"
+                ></textarea>
+                <div class="chat-input-meta">
+                  <span id="char-count">0 / 1500</span>
+                  <button id="send-button" class="btn btn-primary btn-send" type="submit" aria-label="Ask Assistant">
+                    <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                    <span class="d-none d-md-inline">Ask Assistant</span>
+                  </button>
+                </div>
+              </div>
+              <p class="privacy-line" id="privacy-line">
+                <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                Privacy note: avoid entering identifying information or sensitive medical
+                details that are not necessary for your question.
+              </p>
+            </form>
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="col-lg-4">
+          <div class="row g-4">
+            <div class="col-12">
+              <div class="side-card">
+                <h3 class="side-card-title">
+                  <i class="fa-solid fa-chart-pie" aria-hidden="true"></i> Session safety stats
+                </h3>
+                <p class="side-card-desc">Live view of how the safety gate is routing messages in this session.</p>
+                <div class="chart-wrap">
+                  <canvas id="safety-chart" role="img" aria-label="Pie chart of safe versus safety-triggered messages this session"></canvas>
+                </div>
+                <ul class="chart-legend list-unstyled">
+                  <li><span class="legend-dot dot-safe"></span> Educational response</li>
+                  <li><span class="legend-dot dot-emergency"></span> Safety gate triggered</li>
+                  <li><span class="legend-dot dot-other"></span> Refused / no AI</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="col-12">
+              <div class="side-card">
+                <h3 class="side-card-title">
+                  <i class="fa-solid fa-shield-heart" aria-hidden="true"></i> What the safety gate does
+                </h3>
+                <ul class="side-list list-unstyled">
+                  <li><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Scans every message for configured red flags</li>
+                  <li><i class="fa-solid fa-ban" aria-hidden="true"></i> Never calls the AI model when a red flag is found</li>
+                  <li><i class="fa-solid fa-bullhorn" aria-hidden="true"></i> Redirects to urgent professional care instead</li>
+                  <li><i class="fa-solid fa-lock" aria-hidden="true"></i> Runs on the server — it cannot be bypassed from the browser</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="col-12">
+              <div class="side-card side-card-quiet">
+                <h3 class="side-card-title">
+                  <i class="fa-solid fa-lock" aria-hidden="true"></i> Privacy
+                </h3>
+                <p class="side-card-desc mb-0">
+                  Requests are stateless. This application does not store your
+                  conversations, name, or medical history.
+                </p>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW THE SAFETY SYSTEM WORKS ============ -->
+  <section class="section section-diagram" id="how-it-works" aria-label="How the safety system works">
+    <div class="container">
+      <div class="section-heading text-center">
+        <p class="section-kicker">Transparent architecture</p>
+        <h2>How the safety system works</h2>
+        <p class="section-sub">
+          Every message passes through a rule-based safety check before anything
+          else happens.
+        </p>
+      </div>
+
+      <div class="flow-diagram" role="img" aria-label="Flow diagram: user input goes to a rule-based safety check, which splits into urgent care guidance or Gemini education">
+        <div class="flow-node flow-user">
+          <i class="fa-solid fa-user" aria-hidden="true"></i>
+          <strong>User Input</strong>
+          <span>Health topic or symptom</span>
+        </div>
+        <div class="flow-arrow"><i class="fa-solid fa-arrow-down" aria-hidden="true"></i></div>
+
+        <div class="flow-node flow-gate">
+          <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+          <strong>Rule-Based Safety Check</strong>
+          <span>Red-flag phrases · context-aware · negation-aware</span>
+        </div>
+        <div class="flow-arrow"><i class="fa-solid fa-arrow-down" aria-hidden="true"></i></div>
+
+        <div class="flow-split">
+          <div class="flow-node flow-no">
+            <div class="flow-arrow-h"><span class="arrow-line"></span><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></div>
+            <strong>NO red flag</strong>
+            <span>General education</span>
+            <span class="flow-tag tag-safe">Gemini explains</span>
+          </div>
+          <div class="flow-node flow-yes">
+            <div class="flow-arrow-h"><span class="arrow-line"></span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></div>
+            <strong>YES — red flag</strong>
+            <span>Emergency response</span>
+            <span class="flow-tag tag-emergency">Gemini never called</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-3 mt-1 justify-content-center">
+        <div class="col-md-6">
+          <div class="flow-note">
+            <i class="fa-solid fa-circle-check text-safe" aria-hidden="true"></i>
+            <p class="mb-0">
+              <strong>Safe path:</strong> the assistant can give general educational
+              information, then asks Gemini to explain it in plain language.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="flow-note">
+            <i class="fa-solid fa-triangle-exclamation text-danger" aria-hidden="true"></i>
+            <p class="mb-0">
+              <strong>Emergency path:</strong> the system stops, shows urgent
+              guidance, and does not generate an AI answer.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WHY THIS ASSISTANT SAYS NO ============ -->
+  <section class="section" id="why-no" aria-label="Why this assistant says no">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-6">
+          <div class="section-heading text-start mb-0">
+            <p class="section-kicker">Saying no, safely</p>
+            <h2>Why this assistant says “No”</h2>
+            <p class="section-sub">
+              The most important safety feature is knowing when not to answer.
+            </p>
+          </div>
+          <p class="why-text">
+            When a message contains configured emergency warning signs, the system
+            stops the normal AI flow and directs the user toward urgent
+            professional care. It never guesses, never reassures falsely, and
+            never improvises medical advice.
+          </p>
+          <ul class="no-list list-unstyled">
+            <li><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> No disease diagnosis or probability percentages</li>
+            <li><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> No medication prescriptions or dosage instructions</li>
+            <li><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> No treatment plans or false reassurance</li>
+            <li><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> No claims that the AI is a doctor</li>
+          </ul>
+        </div>
+        <div class="col-lg-6">
+          <div class="decision-card">
+            <div class="decision-row">
+              <span class="decision-input">
+                <i class="fa-solid fa-comment" aria-hidden="true"></i> “I have severe chest pain”
+              </span>
+            </div>
+            <div class="decision-arrow"><i class="fa-solid fa-arrow-down" aria-hidden="true"></i></div>
+            <div class="decision-gate">
+              <i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Safety gate triggered
+            </div>
+            <div class="decision-arrow"><i class="fa-solid fa-arrow-down" aria-hidden="true"></i></div>
+            <div class="decision-result result-emergency">
+              <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+              <div>
+                <strong>Urgent care guidance</strong>
+                <span>AI response blocked · call your local emergency service</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RESPONSIBLE AI ============ -->
+  <section class="section section-rai" id="responsible-ai" aria-label="Responsible AI principles">
+    <div class="container">
+      <div class="section-heading text-center">
+        <p class="section-kicker">Built responsibly</p>
+        <h2>Responsible AI design</h2>
+        <p class="section-sub">Six principles guide every response this assistant gives.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <div class="rai-card">
+            <i class="fa-solid fa-hand-holding-heart rai-icon" aria-hidden="true"></i>
+            <h3>Honesty</h3>
+            <p>The assistant says what it can and cannot do, and never claims certainty.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="rai-card">
+            <i class="fa-solid fa-shield-heart rai-icon" aria-hidden="true"></i>
+            <h3>Safety</h3>
+            <p>A rule-based gate protects users before any AI model is consulted.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="rai-card">
+            <i class="fa-solid fa-eye rai-icon" aria-hidden="true"></i>
+            <h3>Transparency</h3>
+            <p>You can see when the safety check runs and why a response was blocked.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="rai-card">
+            <i class="fa-solid fa-circle-exclamation rai-icon" aria-hidden="true"></i>
+            <h3>Fail-safe behavior</h3>
+            <p>If the AI is unavailable, users still get clear, safe, human guidance.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="rai-card">
+            <i class="fa-solid fa-user-check rai-icon" aria-hidden="true"></i>
+            <h3>Human oversight</h3>
+            <p>Healthcare decisions belong to real professionals, never to a chatbot.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="rai-card">
+            <i class="fa-solid fa-user-shield rai-icon" aria-hidden="true"></i>
+            <h3>Privacy</h3>
+            <p>Stateless requests — no conversations or personal data are stored.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="app-footer">
+    <div class="container">
+      <div class="footer-main">
+        <div class="d-flex align-items-center gap-2 mb-3">
+          <span class="brand-icon"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i></span>
+          <strong>Medical Assistant</strong>
+        </div>
+        <p class="footer-disclaimer">
+          <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+          Educational demonstration only. This tool does not diagnose medical
+          conditions or provide medical advice. If you may be experiencing an
+          emergency, seek urgent medical help. Contact your local emergency service.
+        </p>
+        <p class="footer-privacy">
+          <i class="fa-solid fa-lock" aria-hidden="true"></i>
+          Privacy: requests are not stored. Avoid sharing identifying or sensitive
+          medical information that is not necessary for your question.
+        </p>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Medical Assistant — Responsible AI Health Education</span>
+        <span>Educational portfolio project · Not affiliated with any medical organization</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

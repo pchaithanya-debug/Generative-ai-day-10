@@ -1,0 +1,13 @@
+.env
+venv/
+.venv/
+__pycache__/
+*.pyc
+.vscode/
+.idea/
+.DS_Store
+uploads/*
+!uploads/.gitkeep
+*.log
+server.err
+server.pid

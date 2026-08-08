@@ -1,0 +1,57 @@
+question,answer,category,tags
+How do I reset my password?,Go to Settings then Security then Reset Password and follow the email link.,Account,password security reset
+What should I do if I forgot my password?,Click the Forgot Password link on the login page and enter your registered email to receive a reset link.,Account,password forgot reset account
+How do I change my password?,Log in and navigate to Settings then Security then Change Password and enter your current and new password.,Account,password change security
+How do I change my email address?,Go to Settings then Profile and update your email. You will need to verify the new address.,Account,email profile settings
+What are your working hours?,Our support team is available Monday to Friday from 9:00 AM to 6:00 PM local time.,General,support hours availability
+How can I contact support?,You can reach support via live chat on this page or by emailing support@answeriq.example.,General,contact support email
+What is your refund policy?,Full refunds are available within 30 days of purchase for any reason. Refunds take 5-7 business days to process.,Refunds,refund policy money back
+How do I request a refund?,Go to Settings then Billing then Request Refund and choose the order you want refunded.,Refunds,refund billing order
+When will I receive my refund?,Refunds are processed within 5-7 business days after approval and are returned to your original payment method.,Refunds,refund timing
+How do I cancel my subscription?,Go to Settings then Billing then Cancel Subscription. Your plan stays active until the end of the billing period.,Billing,cancel subscription plan
+How do I update my billing information?,Go to Settings then Billing and edit your payment method and billing address.,Billing,billing payment card
+Where can I find my invoices?,Go to Settings then Billing then Invoices to download all your invoices and receipts.,Billing,invoice receipt billing
+What payment methods do you accept?,We accept all major credit cards, PayPal, and bank transfers for annual plans.,Billing,payment methods credit card paypal
+Why was I charged twice?,Duplicate charges are usually temporary authorization holds. Contact support with your transaction ID and we will investigate.,Billing,charge duplicate payment issue
+How do I export my data?,Go to Settings then Data then Export Data to download a copy of all your personal data.,General,data export privacy
+How do I delete my account?,Go to Settings then Account then Delete Account. This is permanent and cannot be undone.,Account,delete account privacy data
+How do I enable two-factor authentication?,Go to Settings then Security then Two-Factor Authentication and scan the QR code with your authenticator app.,Security,2fa two factor authentication
+How do I recover my account if I lose access?,Use the Forgot Password flow or contact support with your account email and we will verify your identity.,Account,recover account access lost
+What is two-factor authentication?,Two-factor authentication adds an extra layer of security by requiring a code from your phone in addition to your password.,Security,2fa security verification
+Why is my account locked?,Accounts are locked after 5 failed login attempts as a security measure. Wait 15 minutes or reset your password to regain access.,Security,locked account login failed attempts
+How do I change my plan?,Go to Settings then Billing then Change Plan to upgrade or downgrade. Changes take effect immediately.,Billing,plan upgrade downgrade change
+Do you offer student discounts?,Yes we offer a 20 percent discount for students with a valid academic email. Contact support to apply it.,Billing,discount student pricing
+How do I invite my team members?,Go to Settings then Team then Invite Members and enter their email addresses to send invitations.,Account,team invite members collaborate
+How do I remove a team member?,Go to Settings then Team and select Remove next to the member you want to remove.,Account,team remove member manage
+How do I integrate with Slack?,Go to Settings then Integrations and connect your Slack workspace with OAuth to enable notifications.,Technical Support,slack integration notifications
+Does the app work offline?,The mobile app supports basic offline reading. Full sync requires an active internet connection.,Technical Support,offline mobile sync
+Which browsers are supported?,We support the latest versions of Chrome, Firefox, Safari, and Edge.,Technical Support,browser support chrome firefox safari edge
+Why is the app slow to load?,Slow loading is usually caused by network issues or an outdated browser. Try clearing your cache or updating your browser.,Technical Support,slow performance loading speed
+The app keeps crashing on my phone,Update your mobile app to the latest version and restart your device. If it persists send us your device model and OS version.,Technical Support,crash mobile phone issue
+How do I track my order?,Go to My Orders and select your order to see the live tracking link and delivery status.,Orders,track order delivery status
+How long does delivery take?,Standard delivery takes 3-5 business days and express delivery takes 1-2 business days after dispatch.,Orders,delivery shipping time
+Can I change my delivery address?,Yes you can change your delivery address up until the order is dispatched by going to My Orders then Edit Address.,Orders,address change delivery shipping
+How do I return an item?,Go to My Orders and select Return for eligible items within 30 days of delivery.,Orders,return item refund shipping
+Is my payment information secure?,All payments are processed by PCI-compliant payment providers and your card details are never stored on our servers.,Security,payment security pci card
+How do I report a security vulnerability?,Email our security team at security@answeriq.example and include a detailed description of the issue.,Security,vulnerability report security
+How do I add a payment method?,Go to Settings then Billing then Payment Methods and click Add Payment Method to enter your card details.,Billing,payment method add card
+Can I use the service on multiple devices?,Yes your account works across unlimited devices and stays in sync automatically.,General,devices sync multi device
+How do I get a receipt for my purchase?,A receipt is emailed to you automatically after every purchase and is also available under Settings then Billing then Invoices.,Billing,receipt purchase invoice
+What happens when my trial ends?,When your trial ends your account converts to the free plan automatically and you can upgrade anytime.,Billing,trial plan free upgrade
+How do I clear my search history?,Go to Settings then Privacy then Clear Search History to delete all stored search history.,General,privacy history clear search
+How do I set up notifications?,Go to Settings then Notifications to choose which email and push notifications you want to receive.,General,notifications email push settings
+How do I change the app language?,Go to Settings then Language and select your preferred language from the list.,General,language locale settings
+What is the difference between the free and paid plan?,The free plan includes core features with limits while paid plans add advanced analytics, integrations, and priority support.,Billing,plan free paid comparison
+How do I upgrade my storage?,Go to Settings then Billing then Upgrade Storage to purchase additional storage for your account.,Billing,storage upgrade purchase
+Why am I not receiving emails?,Check your spam folder and verify your email address in Settings. If it persists contact support to confirm our emails are being delivered.,Technical Support,email spam delivery notifications
+How do I take a break from the service?,Go to Settings then Account then Pause Account to pause your account temporarily without losing your data.,Account,pause account break deactivate
+How do I reactivate my account?,Log in with your credentials and follow the on-screen instructions to reactivate your account.,Account,reactivate restore account
+What is your data retention policy?,We retain your data while your account is active and delete it within 30 days of account deletion as required by law.,General,data retention privacy policy
+How do I verify my account?,Click the verification link sent to your email after registration, or go to Settings then Account to resend it.,Account,verify verification email registration
+I want my money back,Full refunds are available within 30 days of purchase for any reason. Refunds take 5-7 business days to process.,Refunds,refund policy money back
+Can I get a refund?,Full refunds are available within 30 days of purchase for any reason. Refunds take 5-7 business days to process.,Refunds,refund policy money back
+How do I get in touch with you?,You can reach support via live chat on this page or by emailing support@answeriq.example.,General,contact support email reach
+I need to unsubscribe from the service,Go to Settings then Billing then Cancel Subscription. Your plan stays active until the end of the billing period.,Billing,cancel subscription plan stop
+Where are my invoices or receipts?,Go to Settings then Billing then Invoices to download all your invoices and receipts.,Billing,invoice receipt billing find
+I can't log in to my account,Click the Forgot Password link on the login page and enter your registered email to receive a reset link.,Account,login forgot password account access
+How do I get my money back?,Full refunds are available within 30 days of purchase for any reason. Refunds take 5-7 business days to process.,Refunds,refund policy money back

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Resume Analyzer & ATS Optimizer</title>
+  <meta name="description" content="Analyze your resume, match it to the job, and improve your chances with a transparent ATS score and Gemini-powered coaching.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>">
+</head>
+<body>
+  <nav class="app-nav">
+    <div class="container d-flex align-items-center justify-content-between">
+      <a class="brand" href="#top">
+        <span class="brand-mark"><i class="fa-solid fa-bolt"></i></span>
+        <span class="brand-text">Resume<span>Pilot</span></span>
+      </a>
+      <div class="d-flex align-items-center gap-2">
+        <span class="nav-badge d-none d-sm-inline-flex"><i class="fa-solid fa-shield-halved me-1"></i>Private &amp; transparent</span>
+        <a class="btn btn-ghost btn-sm" href="#analyzer"><i class="fa-solid fa-rocket me-1"></i>Analyze</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="hero-glow hero-glow-a"></div>
+    <div class="hero-glow hero-glow-b"></div>
+    <div class="container text-center">
+      <div class="hero-badge"><i class="fa-solid fa-wand-magic-sparkles me-2"></i>Gemini AI Resume Coach</div>
+      <h1 class="hero-title">AI Resume Analyzer<br><span class="gradient-text">&amp; ATS Optimizer</span></h1>
+      <p class="hero-tagline">Know exactly how well your resume matches the job.</p>
+      <div class="hero-features">
+        <span><i class="fa-solid fa-circle-check"></i> ATS Score</span>
+        <span><i class="fa-solid fa-circle-check"></i> Skill Matching</span>
+        <span><i class="fa-solid fa-circle-check"></i> Resume Health</span>
+        <span><i class="fa-solid fa-circle-check"></i> Missing Keywords</span>
+        <span><i class="fa-solid fa-circle-check"></i> AI Resume Coach</span>
+        <span><i class="fa-solid fa-circle-check"></i> Gemini Improvements</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="glass-card input-card" id="analyzer">
+      <h2 class="section-title"><i class="fa-solid fa-file-circle-plus me-2 text-accent"></i>Start Your Analysis</h2>
+      <p class="text-muted-sub mb-4">Upload your resume or paste it, add the job description, then run the analysis. Your files are processed in memory and never stored permanently.</p>
+
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <label class="form-label">Resume</label>
+          <div class="input-tabs" role="tablist">
+            <button type="button" class="input-tab active" id="tabUploadBtn" data-tab="upload"><i class="fa-solid fa-cloud-arrow-up me-2"></i>Upload Resume</button>
+            <button type="button" class="input-tab" id="tabPasteBtn" data-tab="paste"><i class="fa-solid fa-clipboard me-2"></i>Or paste your resume</button>
+          </div>
+
+          <div id="uploadPanel" class="tab-panel">
+            <div class="dropzone" id="dropzone">
+              <input type="file" id="resumeFile" accept=".pdf,.docx,.txt" hidden>
+              <i class="fa-solid fa-file-arrow-up dropzone-icon"></i>
+              <p class="dropzone-title">Drag &amp; drop your resume here</p>
+              <p class="dropzone-sub">or <span class="text-accent">browse files</span></p>
+              <p class="dropzone-formats">PDF &middot; DOCX &middot; TXT &middot; up to 5 MB</p>
+            </div>
+            <div class="file-chip d-none" id="fileChip">
+              <i class="fa-solid fa-file-lines"></i>
+              <span id="fileName" class="text-truncate"></span>
+              <button type="button" class="file-chip-remove" id="fileRemove" aria-label="Remove file"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <label class="form-label mt-3" for="resumeText"><i class="fa-regular fa-paste me-2"></i>Pasted resume</label>
+            <textarea class="form-control resume-textarea" id="resumeText" placeholder="Paste your resume text here..."></textarea>
+          </div>
+
+          <div id="pastePanel" class="tab-panel d-none">
+            <label class="form-label" for="resumeTextPaste"><i class="fa-regular fa-paste me-2"></i>Paste your resume</label>
+            <textarea class="form-control resume-textarea" id="resumeTextPaste" placeholder="Paste your full resume here..."></textarea>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <label class="form-label" for="jobDesc"><i class="fa-solid fa-briefcase me-2"></i>Job Description</label>
+          <textarea class="form-control jd-textarea" id="jobDesc" placeholder="Paste the complete job description here..."></textarea>
+        </div>
+      </div>
+
+      <div class="d-flex flex-column flex-sm-row align-items-center gap-3 mt-4">
+        <button class="btn btn-analyze w-100 w-sm-auto" id="analyzeBtn" disabled>
+          <span class="btn-label"><i class="fa-solid fa-bolt me-2"></i>Analyze Resume</span>
+          <span class="btn-spinner d-none"><span class="spinner-border spinner-border-sm me-2"></span>Analyzing...</span>
+        </button>
+        <p class="analyze-hint mb-0" id="analyzeHint"><i class="fa-solid fa-circle-info me-1"></i>Add your resume and a job description to begin.</p>
+      </div>
+
+      <div class="privacy-note">
+        <i class="fa-solid fa-shield-heart me-2"></i>
+        Your resume is analyzed to provide feedback. Avoid uploading highly sensitive information you do not need to share. Resumes are processed in memory and are never stored permanently.
+      </div>
+    </section>
+
+    <section id="results" class="d-none">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+        <h2 class="section-title mb-0"><i class="fa-solid fa-gauge-high me-2 text-accent"></i>Analysis Dashboard</h2>
+        <div class="d-flex gap-2">
+          <button class="btn btn-ghost" id="reanalyzeBtn"><i class="fa-solid fa-rotate-left me-2"></i>New Analysis</button>
+          <button class="btn btn-primary-grad" id="reportBtn"><i class="fa-solid fa-download me-2"></i>Download Analysis Report</button>
+        </div>
+      </div>
+
+      <div class="score-hero glass-card">
+        <div class="row g-4 align-items-center">
+          <div class="col-md-5 text-center">
+            <div class="score-ring">
+              <canvas id="atsScoreChart" height="240"></canvas>
+              <div class="score-center">
+                <span class="score-number" id="scoreNumber">0</span>
+                <span class="score-total">/ 100</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-7">
+            <div class="score-status-badge" id="scoreStatusBadge"><i class="fa-solid fa-medal me-2"></i><span id="scoreStatusText">Analyzing...</span></div>
+            <h3 class="score-heading">ATS Match Score</h3>
+            <p class="text-muted-sub mb-4">A fully explainable, rule-based score. Gemini never computes this — every point below comes from a transparent formula run on your resume and the job description.</p>
+            <div class="score-weight-legend" id="scoreWeights">
+              <span class="legend-chip">Skill Match 50%</span>
+              <span class="legend-chip">Resume Health 20%</span>
+              <span class="legend-chip">Keyword Coverage 15%</span>
+              <span class="legend-chip">Sections 10%</span>
+              <span class="legend-chip">Impact 5%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-3 mt-1" id="breakdownCards"></div>
+
+      <div class="row g-3 mt-1">
+        <div class="col-lg-6">
+          <div class="glass-card h-100">
+            <h3 class="card-heading"><i class="fa-solid fa-list-check me-2 text-success"></i>Matched Skills</h3>
+            <div id="matchedSkills" class="badge-cloud"></div>
+            <div class="mt-3 d-none" id="noMatchedSkills">
+              <p class="text-muted-sub mb-0">No job-required skills were found in your resume.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="glass-card h-100">
+            <h3 class="card-heading"><i class="fa-solid fa-triangle-exclamation me-2 text-danger"></i>Missing Skills</h3>
+            <div id="missingSkills" class="badge-cloud"></div>
+            <div class="mt-3 d-none" id="noMissingSkills">
+              <p class="text-muted-sub mb-0">You cover every skill the job description asks for. Nice work.</p>
+            </div>
+            <div class="mt-3" id="skillWarningBox">
+              <p class="warning-note mb-0"><i class="fa-solid fa-circle-info me-2"></i><span id="skillWarningText"></span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-3 mt-1">
+        <div class="col-lg-7">
+          <div class="glass-card h-100">
+            <h3 class="card-heading"><i class="fa-solid fa-heart-pulse me-2 text-accent"></i>Resume Health</h3>
+            <div class="row g-4 align-items-center">
+              <div class="col-md-5">
+                <div class="chart-box"><canvas id="healthChart"></canvas></div>
+              </div>
+              <div class="col-md-7" id="healthDetails"></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="glass-card h-100">
+            <h3 class="card-heading"><i class="fa-solid fa-layer-group me-2 text-primary"></i>Section Completeness</h3>
+            <div id="sectionsList" class="check-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card">
+        <h3 class="card-heading"><i class="fa-solid fa-key me-2 text-warning"></i>Keyword Analysis</h3>
+        <p class="text-muted-sub">Important keywords from the job description, how often they appear in the job vs. your resume, and coverage status.</p>
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-5">
+            <div class="chart-box"><canvas id="keywordChart"></canvas></div>
+          </div>
+          <div class="col-lg-7">
+            <div class="table-responsive">
+              <table class="table table-dark-table align-middle mb-0">
+                <thead>
+                  <tr><th>Keyword</th><th class="text-center">Job</th><th class="text-center">Resume</th><th class="text-center">Status</th></tr>
+                </thead>
+                <tbody id="keywordRows"></tbody>
+              </table>
+            </div>
+            <div class="coverage-bar mt-3">
+              <div class="d-flex justify-content-between mb-1">
+                <span class="text-muted-sub small">Keyword Coverage</span>
+                <span class="fw-semibold" id="keywordCoverageValue">0%</span>
+              </div>
+              <div class="progress">
+                <div class="progress-bar keyword-progress" id="keywordCoverageBar" role="progressbar"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card">
+        <h3 class="card-heading"><i class="fa-solid fa-lightbulb me-2 text-warning"></i>Prioritized Suggestions</h3>
+        <div id="suggestionsList"></div>
+        <div class="warning-note mt-3">
+          <i class="fa-solid fa-circle-info me-2"></i><span id="suggestionWarning"></span>
+        </div>
+      </div>
+
+      <div class="glass-card ai-card">
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+          <div>
+            <h3 class="card-heading mb-1"><i class="fa-brands fa-google me-2 ai-gradient-text"></i>AI Resume Coach</h3>
+            <p class="text-muted-sub mb-0">Optional intelligence from Gemini. It enhances your resume — it never replaces the transparent score above.</p>
+          </div>
+          <div class="d-flex gap-2 flex-wrap">
+            <button class="btn btn-ai" id="aiReviewBtn"><i class="fa-solid fa-wand-magic-sparkles me-2"></i>Get AI Review</button>
+            <button class="btn btn-ai-outline" id="interviewBtn"><i class="fa-solid fa-people-group me-2"></i>Interview Questions</button>
+          </div>
+        </div>
+        <div class="ai-output d-none mt-4" id="aiOutput">
+          <div class="ai-output-header d-flex align-items-center justify-content-between">
+            <span class="ai-label"><i class="fa-brands fa-google me-2"></i>Gemini Response</span>
+            <button class="btn btn-ghost btn-sm" id="aiCloseBtn" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+          <div class="ai-body" id="aiBody"></div>
+        </div>
+        <div class="ai-loading d-none mt-4" id="aiLoading">
+          <span class="spinner-border spinner-border-sm me-2"></span><span id="aiLoadingText">Asking Gemini...</span>
+        </div>
+      </div>
+
+      <div class="glass-card">
+        <h3 class="card-heading"><i class="fa-solid fa-pen-nib me-2 text-success"></i>Improve Your Bullet Points</h3>
+        <p class="text-muted-sub">Gemini rewrites each bullet with a stronger action verb — without inventing facts. Missing numbers become honest placeholders like <code>[X]%</code>.</p>
+        <div id="bulletsList" class="bullets-list"></div>
+        <div class="d-none" id="noBullets">
+          <p class="text-muted-sub mb-0">No bullet-like lines were detected in your resume text.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container">
+      <p><i class="fa-solid fa-shield-halved me-2"></i>Your resume is analyzed to provide feedback. Avoid uploading highly sensitive information you do not need to share.</p>
+      <p class="footer-sub">No permanent storage &middot; Rule-based scoring &middot; Gemini AI enhancement &middot; Built with Flask &amp; Vanilla JS</p>
+    </div>
+  </footer>
+
+  <div class="loading-overlay d-none" id="loadingOverlay">
+    <div class="loader-card">
+      <div class="loader-ring"></div>
+      <p class="loader-text" id="loadingText">Analyzing your resume...</p>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="/static/js/script.js"></script>
+</body>
+</html>

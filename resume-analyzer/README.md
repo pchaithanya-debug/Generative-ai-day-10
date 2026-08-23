@@ -76,7 +76,9 @@ resume-analyzer/
 │   ├── data/
 │   │   └── skills_db.json        # Expandable categorized skill database
 │   ├── requirements.txt          # Python dependencies (incl. gunicorn, flask-cors)
-│   └── render.yaml               # Reference config for the Render Web Service settings
+│
+├── render.yaml                   # Render service config reference (paths relative to this folder;
+│                                 #   Render only auto-detects blueprints from a repo ROOT)
 │
 ├── frontend/                     # Deployed to Vercel (static site)
 │   ├── index.html                # Single-page dashboard UI

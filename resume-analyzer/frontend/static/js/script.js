@@ -2,6 +2,7 @@
   'use strict';
 
   const $ = (id) => document.getElementById(id);
+  const API_BASE = (window.APP_CONFIG && window.APP_CONFIG.API_BASE) || '';
   let selectedFile = null;
   let current = null;
   let resumeText = '';
@@ -130,9 +131,9 @@
         fd.append('resume', selectedFile);
         fd.append('job_description', jd);
         if (pasted) fd.append('resume_text', pasted);
-        response = await fetch('/api/analyze', { method: 'POST', body: fd });
+        response = await fetch(`${API_BASE}/api/analyze`, { method: 'POST', body: fd });
       } else {
-        response = await fetch('/api/analyze', {
+        response = await fetch(`${API_BASE}/api/analyze`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ resume_text: pasted, job_description: jd }),
@@ -505,7 +506,7 @@
 
   /* ---------------- Gemini features ---------------- */
   async function postJSON(url, payload) {
-    const response = await fetch(url, {
+    const response = await fetch(`${API_BASE}${url}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),

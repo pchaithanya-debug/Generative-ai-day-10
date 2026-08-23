@@ -5,17 +5,33 @@ import re
 from collections import Counter
 
 from dotenv import load_dotenv
-from flask import Flask, jsonify, render_template, request
+from flask import Flask, jsonify, render_template, request, send_from_directory
+from flask_cors import CORS
 
 load_dotenv()
 
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA_DIR = os.path.join(BASE_DIR, "data")
+BACKEND_DIR = os.path.dirname(os.path.abspath(__file__))
+ROOT_DIR = os.path.dirname(BACKEND_DIR)
+FRONTEND_DIR = os.path.join(ROOT_DIR, "frontend")
+DATA_DIR = os.path.join(BACKEND_DIR, "data")
 
 app = Flask(
     __name__,
-    template_folder=os.path.join(BASE_DIR, "templates"),
-    static_folder=os.path.join(BASE_DIR, "static"),
+    template_folder=FRONTEND_DIR,
+    static_folder=os.path.join(FRONTEND_DIR, "static"),
+)
+
+CORS(
+    app,
+    resources={
+        r"/api/*": {
+            "origins": [
+                o.strip()
+                for o in os.environ.get("CORS_ORIGINS", "*").split(",")
+                if o.strip()
+            ]
+        }
+    },
 )
 
 app.config["MAX_CONTENT_LENGTH"] = 6 * 1024 * 1024
@@ -826,6 +842,18 @@ def server_error(error):
     return jsonify({"success": False, "error": "An unexpected server error occurred. Please try again."}), 500
 
 
+@app.route("/api/health", methods=["GET"])
+def health():
+    return jsonify({"status": "ok"})
+
+
+@app.route("/config.js")
+def frontend_config():
+    return send_from_directory(
+        FRONTEND_DIR, "config.js", mimetype="application/javascript"
+    )
+
+
 @app.route("/")
 def index():
     return render_template("index.html")
@@ -980,4 +1008,8 @@ if __name__ == "__main__":
             + "Activate your virtual environment and run 'pip install -r requirements.txt'."
         )
     port = int(os.environ.get("PORT", 5000))
-    app.run(host="0.0.0.0", port=port, debug=True)
+    app.run(
+        host="0.0.0.0",
+        port=port,
+        debug=os.environ.get("FLASK_DEBUG", "1") == "1",
+    )

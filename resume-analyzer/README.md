@@ -62,7 +62,7 @@ Data flow: **Browser → Flask backend → (Gemini API) → Flask backend → Br
 | Backend | Python 3.10+, Flask |
 | AI | Official `google-genai` SDK (Gemini 3.6 Flash by default) |
 | Libraries | `python-dotenv`, `PyMuPDF` (PDF text), `python-docx` (DOCX text) |
-| Deployment | Local Windows + Vercel serverless (`@vercel/python`) |
+| Deployment | Backend: Render (gunicorn) · Frontend: Vercel (static) |
 
 ---
 
@@ -71,30 +71,30 @@ Data flow: **Browser → Flask backend → (Gemini API) → Flask backend → Br
 ```
 resume-analyzer/
 │
-├── api/
-│   └── index.py                 # Flask app: ATS engine + Gemini + routes (Vercel entry)
+├── backend/                      # Deployed to Render
+│   ├── app.py                    # Flask app: ATS engine + Gemini + API routes
+│   ├── data/
+│   │   └── skills_db.json        # Expandable categorized skill database
+│   ├── requirements.txt          # Python dependencies (incl. gunicorn, flask-cors)
+│   └── render.yaml               # Render Blueprint (optional one-click deploy)
 │
-├── templates/
-│   └── index.html               # Single-page dashboard UI
-│
-├── static/
-│   ├── css/
-│   │   └── style.css            # Design system / dark SaaS theme
-│   ├── js/
-│   │   └── script.js            # Frontend logic, charts, AI calls
-│   └── assets/                  # (optional) static assets
-│
-├── data/
-│   └── skills_db.json           # Expandable categorized skill database
+├── frontend/                     # Deployed to Vercel (static site)
+│   ├── index.html                # Single-page dashboard UI
+│   ├── config.js                 # window.APP_CONFIG.API_BASE → Render backend URL
+│   ├── vercel.json               # Static hosting config + security headers
+│   ├── static/
+│   │   ├── css/
+│   │   │   └── style.css         # Design system / dark SaaS theme
+│   │   └── js/
+│   │       └── script.js         # Frontend logic, charts, AI calls
+│   └── assets/                   # (optional) static assets
 │
 ├── uploads/
-│   └── .gitkeep                 # Kept for structure; files are processed in memory
+│   └── .gitkeep                  # Kept for structure; files are processed in memory
 │
-├── .env                         # Your local secrets (gitignored)
-├── .env.example                 # Template for environment variables
+├── .env                          # Your local secrets (gitignored)
+├── .env.example                  # Template for environment variables
 ├── .gitignore
-├── requirements.txt
-├── vercel.json                  # Vercel serverless config
 └── README.md
 ```
 
@@ -116,7 +116,7 @@ The score is **100% rule-based and explainable**. Every component is computed lo
 
 If the job description contains **no known skills**, the skill-match weight is redistributed to keyword coverage and a note is returned, so the score is never random.
 
-Weights are configurable at the top of `api/index.py` (`ATS_WEIGHTS`). Health thresholds are in `HEALTH_THRESHOLDS`.
+Weights are configurable at the top of `backend/app.py` (`ATS_WEIGHTS`). Health thresholds are in `HEALTH_THRESHOLDS`.
 
 ---
 
@@ -170,7 +170,7 @@ Requires Python 3.10+.
 cd resume-analyzer
 python -m venv venv
 venv\Scripts\activate
-pip install -r requirements.txt
+pip install -r backend\requirements.txt
 ```
 
 ---
@@ -202,13 +202,13 @@ The key is loaded server-side with `python-dotenv`. It is **never** sent to the 
 
 ```powershell
 venv\Scripts\activate
-python api\index.py
+python backend\app.py
 ```
 
 Or, without activating:
 
 ```powershell
-venv\Scripts\python.exe api\index.py
+venv\Scripts\python.exe backend\app.py
 ```
 
 Open http://localhost:5000
@@ -216,7 +216,7 @@ Open http://localhost:5000
 To run with a different port:
 
 ```powershell
-$env:PORT = 8000; python api\index.py
+$env:PORT = 8000; python backend\app.py
 ```
 
 If the server prints `WARNING: Missing libraries: ...`, you are not using the venv — activate it and run `pip install -r requirements.txt`.
@@ -237,28 +237,67 @@ The rule-based analyzer works fully **without** a Gemini key. Only the AI Coach 
 
 ---
 
-## Vercel Deployment
+## Deployment (Render + Vercel)
 
-1. Create a GitHub repository and push this project (make sure `.env` is not committed).
-2. Go to https://vercel.com → **Add New Project** → import your repository.
-3. Vercel auto-detects the `@vercel/python` build from `vercel.json` and installs `requirements.txt`.
-4. Under **Project → Settings → Environment Variables**, add:
+The backend (Flask API) runs on **Render**; the frontend (static HTML/CSS/JS) is hosted on **Vercel**.
+
+### 1. Push to GitHub
+
+Create a GitHub repository and push the project (make sure `.env` is **not** committed — it is gitignored).
+
+### 2. Deploy the backend on Render
+
+1. Go to https://dashboard.render.com → **New** → **Web Service**.
+2. Connect your GitHub repository.
+3. Configure:
+   - **Root Directory:** `backend`
+   - **Runtime:** Python 3
+   - **Build Command:** `pip install -r requirements.txt`
+   - **Start Command:** `gunicorn app:app --workers 2 --threads 4 --timeout 120 --bind 0.0.0.0:$PORT`
+4. Under **Environment Variables**, add:
    - `GEMINI_API_KEY` = your real key
    - `GEMINI_MODEL` = `gemini-3.6-flash`
-5. **Deploy**.
-6. Test `GET /` (dashboard) and `POST /api/analyze` on the live URL (e.g. with a tool like Postman or the app itself).
+   - `GEMINI_FALLBACK_MODELS` = `gemini-3.5-flash,gemini-3.1-flash-lite`
+   - `CORS_ORIGINS` = `https://your-frontend.vercel.app` (comma-separate multiple origins; leave unset to allow all)
+   - `FLASK_DEBUG` = `0`
+5. Click **Deploy Web Service**. Render assigns a URL like `https://resume-analyzer-api.onrender.com`.
+6. Verify: open `https://<your-render-url>/api/health` → should return `{"status": "ok"}`.
+
+> Alternative: if `render.yaml` (Blueprint) is committed, choose **New → Blueprint** instead and Render pre-fills everything above; just paste `GEMINI_API_KEY`.
+
+### 3. Deploy the frontend on Vercel
+
+1. Edit `frontend/config.js` and set your backend URL:
+
+   ```js
+   window.APP_CONFIG = {
+     API_BASE: "https://resume-analyzer-api.onrender.com"
+   };
+   ```
+
+2. Commit and push.
+3. Go to https://vercel.com → **Add New Project** → import the same repository.
+4. Under **Root Directory**, select `frontend`. Vercel detects a static site (no build step needed).
+5. **Deploy**. You get a URL like `https://your-project.vercel.app`.
+6. Back in Render, set `CORS_ORIGINS` to that Vercel URL and redeploy so only your frontend can call the API.
+
+### 4. Test end-to-end
+
+1. Open the Vercel URL, upload/paste a resume + job description, click **Analyze Resume**.
+2. Confirm the ATS score renders and the AI Coach buttons work.
 
 Notes:
-- `api/index.py` exposes a module-level `app`, which is how Vercel's Python runtime serves Flask.
-- Uploaded files are read **into memory** — nothing is written to disk, so the read-only serverless filesystem is fine.
-- Templates and static files resolve relative to `api/index.py`, so they work unchanged in the serverless bundle.
-- PyMuPDF adds weight to the bundle; `vercel.json` raises the lambda size limit accordingly.
+- The frontend talks to the API via `window.APP_CONFIG.API_BASE` in `config.js`; locally it is empty (same origin), in production it points at Render.
+- CORS is enabled only for `/api/*` routes (`flask-cors`), controlled by `CORS_ORIGINS`.
+- Uploaded files are read **into memory** — nothing is written to disk.
+- The Gemini API key lives only in `.env` / Render environment variables — never in the frontend or GitHub.
+- Free-tier Render services sleep after ~15 min of inactivity; the first request afterwards may take ~30–60 s (cold start).
 
 ---
 
 ## Security & Privacy
 
 - Files are validated by type (`.pdf/.docx/.txt`) and size (5 MB), and processed in memory — **no permanent storage**.
-- The Gemini API key lives only in `.env` / Vercel environment variables — never in HTML, CSS, JS, or GitHub.
+- The Gemini API key lives only in `.env` / Render environment variables — never in HTML, CSS, JS, or GitHub.
 - User-friendly errors for empty inputs, bad files, oversized uploads, and Gemini failures. No stack traces or internal info are exposed.
 - Privacy notice shown on the page: *"Your resume is analyzed to provide feedback. Avoid uploading highly sensitive information you do not need to share."*

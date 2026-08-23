@@ -1,0 +1,42 @@
+# Render Blueprint for AnswerIQ
+# Deploys the FastAPI backend (web service) + React/Vite frontend (static site).
+# Docs: https://render.com/docs/blueprint-spec
+
+services:
+  # ---------------- Backend ----------------
+  - type: web
+    name: answeriq-api
+    runtime: python
+    rootDir: Ai Chatbot/backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    plan: free
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.4
+      - key: SECRET_KEY
+        generateValue: true   # auto-generates a secure random secret
+      - key: ENV
+        value: production
+      - key: GEMINI_API_KEY
+        sync: false           # you'll be prompted to paste this during setup
+      # Update if your frontend URL differs from the default below.
+      - key: CORS_ORIGINS
+        value: https://answeriq-frontend.onrender.com
+
+  # ---------------- Frontend ----------------
+  - type: web
+    name: answeriq-frontend
+    runtime: static
+    buildCommand: cd "Ai Chatbot/frontend" && npm ci && npm run build
+    staticPublishPath: Ai Chatbot/frontend/dist
+    envVars:
+      # Update if your backend URL differs from the default below.
+      - key: VITE_API_BASE
+        value: https://answeriq-api.onrender.com
+    routes:
+      # SPA fallback so React Router paths work on page refresh
+      - type: rewrite
+        source: /*
+        destination: /index.html
